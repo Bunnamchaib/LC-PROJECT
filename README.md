@@ -1,83 +1,59 @@
-# LC-PROJECT
-⚡ Lightweight, serverless LAN chat in Windows CMD with a Hacker/Geek vibe. Built with Rust. Single .exe, zero setup.
+# NETFALL CHAT — แชทวันเน็ตล่ม
 
+**LC PROJECT** โปรแกรมแชทผ่าน Terminal สำหรับ Windows 64-bit ใช้คุยและส่งไฟล์ในเครือข่าย LAN เดียวกัน ไม่มีเซิร์ฟเวอร์กลาง ไม่ต้องติดตั้ง Rust และไม่ต้องมีอินเทอร์เน็ตระหว่างแชท
 
+[ดาวน์โหลด EXE รุ่นล่าสุด](https://github.com/Bunnamchaib/LC-PROJECT/releases/latest/download/NETFALL-CHAT.exe)
 
-# ⚡ LC PROJECT (Local Chat)
+## เริ่มใช้งาน
 
-> **"No internet. No central server. Just pure terminal communication over LAN."**
+1. ดาวน์โหลด `NETFALL-CHAT.exe` แล้ววางในโฟลเดอร์ที่เขียนไฟล์ได้ เช่น `C:\NETFALL` เปิดโปรแกรมทั้งสองเครื่อง
+2. เชื่อมต่อเครือข่าย LAN หรือ Wi-Fi เดียวกัน หาก Windows Firewall ถาม ให้เข้าถึงเครือข่ายส่วนตัวที่คุณใช้
+3. ตั้งชื่อที่ F4 แล้วคุยใน #General หรือกด F2 เลือกเพื่อนเพื่อคุยส่วนตัว
 
-**LC PROJECT** is a lightweight, fast, and serverless Local Area Network (LAN) chat application built specifically for Windows Command Prompt (`CMD`). Written in **Rust**, it compiles into a single portable `.exe` file—drop it on any machine in the same network, run it, and start chatting immediately with a classic Geek/Hacker terminal vibe.
+อินเทอร์เน็ตจำเป็นเฉพาะตอนดาวน์โหลดและตรวจสอบอัปเดต เครือข่ายที่แยกลูกข่าย Wi-Fi ออกจากกันอาจค้นหาเพื่อนไม่พบ ใช้ `/connect IP` ระบุเครื่องปลายทางได้เมื่อเครือข่ายอนุญาตให้ติดต่อกัน
 
----
+## ปุ่มใช้งาน
 
-## 🚀 Key Features
+| ปุ่ม | การทำงาน |
+| --- | --- |
+| Ctrl + ← / → | เลือกเมนู F2–F8 จากนั้นเลื่อนด้วย ← / → และกด Enter |
+| F2 / F3 | เลือกเพื่อน / กลับ #General |
+| F4 | ตั้งค่า ชื่อ สี เสียง ระดับเสียง Startup โฟลเดอร์ดาวน์โหลด และอัปเดต |
+| F5 / Tab | รายการแชท / ไปห้องที่ยังไม่อ่านก่อน |
+| F6 / F7 | สร้าง เข้าร่วม ออก หรือลบห้อง / เชิญเพื่อน |
+| Ctrl + I หรือ F8 | เลือกไฟล์หรือรูปภาพส่งไปแชทปัจจุบัน |
+| Ctrl + E | เลือก Emoji ด้วยลูกศร Enter เพื่อแทรก Ctrl+Enter เพื่อแทรกหลายตัว Esc เพื่อปิด |
+| Ctrl + A / C / V / X / Z / Y | เลือกทั้งหมด คัดลอก วาง ตัด Undo และ Redo |
+| ↑ / ↓ | เลื่อนประวัติข้อความ |
+| Enter / Shift + Enter | เปิดไฟล์ในข้อความที่เลือก / บันทึกสำเนาไปตำแหน่งอื่น |
+| Ctrl + Q | ออกจากโปรแกรม |
 
-* **Zero Configuration & Serverless:** Automatic peer discovery over LAN. Just run `lc.exe` and go.
-* **Single Portable Executable:** No dependencies, no installation required.
-* **Thai Language Support:** Full UTF-8 support for smooth Thai & English messaging inside Windows Terminal/CMD.
-* **Hacker/Geek TUI:** Clean, high-contrast terminal interface with custom nicknames and status indicators.
-* **Group & Private Messaging:** Broadcast to everyone on the LAN or whisper directly to a specific user.
-* **ASCII Image Preview:** Send images over the terminal—rendered as compact ASCII art previews first, with an `/open` command to view the full-resolution image locally.
+คำสั่งที่ใช้บ่อย: `/help`, `/1`, `/2`, `/join ชื่อห้องหรือเพื่อน`, `/dm ชื่อเพื่อน`, `/public`, `/setting`, `/rooms`, `/send พาธไฟล์`, `/open หมายเลขไฟล์`
 
----
+## ห้องแชทและสถานะข้อความ
 
-## 🛠️ Tech Stack
+แถบ ROOMS แสดงจำนวนข้อความที่ยังไม่อ่านของแต่ละห้อง ประวัติข้อความอยู่ใน RAM และหายเมื่อปิดโปรแกรม
 
-* **Language:** Rust 🦀
-* **Interface:** Windows CMD / Terminal UI
-* **Networking:** UDP Broadcast (Discovery) & TCP (Messaging/File Transfer)
+- **Sent**: สร้างข้อความและเริ่มส่งแล้ว หากไม่มีคนออนไลน์ ข้อความอยู่เฉพาะเครื่องผู้ส่ง ไม่มีการฝากส่งย้อนหลัง
+- **Delivered**: เครื่องผู้รับตอบรับข้อความแล้ว
+- **READ**: เครื่องผู้รับเปิดแชทนั้นและหน้าต่างมีโฟกัสแล้ว จำนวนท้ายสถานะบอกจำนวนผู้รับในข้อความกลุ่ม
 
----
+READ บน Windows Terminal ต้องอาศัยเหตุการณ์โฟกัสจาก Terminal หากโฮสต์ไม่ส่งเหตุการณ์นี้ โปรแกรมจะคง Delivered ไว้แทนการเดาว่าอ่านแล้ว ภาษาไทยและ Emoji ขึ้นกับฟอนต์และตัว Terminal ที่ใช้ ขนาดฟอนต์ผ่าน Windows API ใช้ได้กับ CMD/conhost ส่วน Windows Terminal จัดการขนาดฟอนต์เอง
 
-## ⚡ Quick Start
+ห้องแบบ Password เข้ารหัสข้อความและไฟล์ด้วยรหัสของห้อง #General แชทส่วนตัว และห้อง Everyone ใช้ TCP โดยไม่มีการเข้ารหัส เหมาะกับเครือข่ายที่คุณไว้วางใจ ผู้สร้างห้องเป็นผู้ลบห้องได้ การประกาศลบใช้ UDP จึงไม่รับประกันว่าเครื่องที่ออฟไลน์จะรับทราบ
 
-1. Download the latest `lc.exe` from the [Releases](#) page (or build from source).
-2. Double-click `lc.exe` or run it via CMD:
-   ```cmd
-   lc.exe
-   ```
-3. Enter your **Nickname** when prompted.
-4. Start chatting with everyone connected to the same Wi-Fi / LAN!
+## ไฟล์และรูปภาพ
 
----
+ลากไฟล์จาก Explorer ลงช่องพิมพ์ หรือใช้ Ctrl+I/F8 ไฟล์ที่รับเสร็จจะอยู่ใน `downloads` ข้าง EXE หรือโฟลเดอร์ที่ตั้งใน F4 รูปจะแสดงพรีวิวสีในแชทและเปิดต้นฉบับได้ด้วย Enter โปรแกรมไม่เปิดไฟล์ให้อัตโนมัติ จำกัดไฟล์ละ 256 MiB และโควตาโฟลเดอร์รับไฟล์ 1 GiB
 
-## ⌨️ Commands
+## Startup และอัปเดต
 
-| Command | Description |
-| :--- | :--- |
-| `/help` | Show all available commands |
-| `/users` | List online users in the current LAN |
-| `/msg <user> <text>` | Send a private message (whisper) |
-| `/img <path>` | Send an image as an ASCII preview |
-| `/open` | Open the last received image in default viewer |
-| `/clear` | Clear the terminal screen |
-| `/exit` | Disconnect and close the application |
+F4 → **Start on startup: Yes** ทำให้โปรแกรมเปิดหลังผู้ใช้ล็อกอิน Windows ระบบอาจหน่วงการเปิดได้ หากย้ายหรือเปลี่ยนชื่อ EXE ให้ปิด Startup ที่ตำแหน่งเดิมก่อน แล้วเปิดใหม่ที่ตำแหน่งใหม่
 
----
+F4 → **Check for updates** ตรวจ GitHub Releases เมื่อมีรุ่นใหม่ กด Enter ที่ **Update now** โปรแกรมดาวน์โหลด ตรวจ SHA-256 และรูปแบบ EXE แล้วปิดตัวเอง ตัวช่วย `.bat` รอโปรแกรมเดิมจบ เก็บ EXE เดิมเป็น backup แทนที่ และเปิดรุ่นใหม่พร้อมอาร์กิวเมนต์เดิม หากขั้นตอนย้ายไฟล์ล้มเหลวจะพยายามคืนไฟล์เดิมและทิ้ง log ไว้ ตรวจสอบ log และ backup ในโฟลเดอร์โปรแกรมเมื่ออัปเดตไม่สำเร็จ
 
-## 🏗️ Build from Source
+ลิงก์ดาวน์โหลดด้านบนคงเดิมทุกเวอร์ชัน โดยชื่อ asset ต้องเป็น `NETFALL-CHAT.exe` เสมอ
 
-Make sure you have [Rust & Cargo](https://rust-lang.org) installed:
+## การแจกจ่าย
 
-```bash
-git clone https://github.com
-cd lc-project
-cargo build --release
-```
-The compiled executable will be available at `target/release/lc.exe`.
-
----
-
-## 📌 Roadmap
-
-- [x] Project initialization & architecture design
-- [ ] LAN auto-discovery & group chat core
-- [ ] Thai font/encoding optimization for Windows CMD
-- [ ] Private messaging (`/msg`)
-- [ ] Image-to-ASCII renderer & file transfer (`/img`, `/open`)
-- [ ] End-to-end basic encryption
-
----
-
-*Built for speed, privacy, and pure terminal nostalgia.*
+Repository นี้เผยแพร่ตัวโปรแกรม EXE ผ่าน Releases และเอกสารสำหรับผู้ใช้เท่านั้น ไม่เผยแพร่ซอร์สโค้ดของ LC PROJECT
