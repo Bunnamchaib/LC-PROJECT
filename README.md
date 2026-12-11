@@ -6,15 +6,15 @@
 
 ## ดาวน์โหลดและตรวจสอบไฟล์
 
-รุ่น **v1.0.0** สำหรับ **Windows 10/11 แบบ 64-bit (x64)** แจกเป็น EXE ไฟล์เดียว ไม่ต้องติดตั้ง Rust หรือ Visual C++ Redistributable
+รุ่น **v1.0.1** สำหรับ **Windows 10/11 แบบ 64-bit (x64)** แจกเป็น EXE ไฟล์เดียว ไม่ต้องติดตั้ง Rust หรือ Visual C++ Redistributable
 
 - [ดาวน์โหลด NETFALL-CHAT.exe รุ่นล่าสุด](https://github.com/Bunnamchaib/LC-PROJECT/releases/latest/download/NETFALL-CHAT.exe)
-- [รายละเอียดรุ่น v1.0.0](https://github.com/Bunnamchaib/LC-PROJECT/releases/tag/v1.0.0)
+- [รายละเอียดรุ่น v1.0.1](https://github.com/Bunnamchaib/LC-PROJECT/releases/tag/v1.0.1)
 
-SHA-256 สำหรับไฟล์ **v1.0.0**:
+SHA-256 สำหรับไฟล์ **v1.0.1**:
 
 ```text
-64bfc9217378c82fc0c9fc2b70c7b5f7285448fc8018edd9db83955e70018bd5
+82079380ec1c5f03c2cbf3b9b5e2d2a52cea87a839edba40693d4d9d6e284177
 ```
 
 ตรวจไฟล์ที่ดาวน์โหลดใน PowerShell ด้วยคำสั่งนี้ แล้วเทียบค่า Hash กับด้านบน:
